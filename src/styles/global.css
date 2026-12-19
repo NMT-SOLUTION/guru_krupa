@@ -47,7 +47,7 @@ a {
 }
 
 .container {
-  width: min(1220px, 92%);
+  width: min(1320px, 94%);
   margin-inline: auto;
 }
 
@@ -180,6 +180,7 @@ nav.main a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
   transition: color 0.2s;
 }
 
@@ -687,7 +688,7 @@ section {
   cursor: zoom-in;
   border-radius: 10px;
   overflow: hidden;
-  height: 134px;
+  aspect-ratio: 16 / 9;
   background: #e5ebf5;
   box-shadow: 0 4px 14px rgba(10, 31, 77, 0.08);
 }
@@ -789,18 +790,20 @@ section {
   background:
     linear-gradient(
       90deg,
-      rgba(7, 25, 63, 0.45) 0%,
-      rgba(9, 30, 74, 0.85) 38%,
-      rgba(10, 33, 82, 0.96) 72%,
-      #091f4d 100%
+      rgba(7, 25, 63, 0) 0%,
+      rgba(9, 30, 74, 0.1) 22%,
+      rgba(10, 33, 82, 0.55) 46%,
+      rgba(10, 33, 82, 0.85) 75%,
+      #0a2152 100%
     ),
-    url("../assets/bg-dark.jpg") left center / 128% auto no-repeat,
+    url("../assets/bg-dark.jpg") left 42% / auto 260% no-repeat,
     var(--navy);
   color: #ffffff;
   padding: 36px 0;
 }
 
 .touch .wrap {
+  padding-left: clamp(0px, 9vw, 120px);
   display: grid;
   grid-template-columns: 1.55fr repeat(3, 1fr);
   align-items: center;
@@ -816,6 +819,10 @@ section {
   color: #d6dff2;
   margin: 5px 0 16px;
   font-size: 14.5px;
+}
+
+.touch .item b {
+  white-space: nowrap;
 }
 
 .touch .item {
@@ -866,11 +873,27 @@ footer .brand .sub {
   color: #ffffff;
 }
 
+footer .wrap > div:not(.motto-wrap) {
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  padding-left: 24px;
+  min-height: 100%;
+}
+
+footer .brand svg {
+  width: 84px;
+  height: 64px;
+}
+
+footer .brand .name {
+  font-size: 26px;
+}
+
 footer .brand .tag {
   color: #c5d2eb;
 }
 
 footer h4 {
+  white-space: nowrap;
   color: #ffffff;
   font-size: 14.5px;
   font-weight: 700;
@@ -881,6 +904,7 @@ footer ul {
   list-style: none;
   display: grid;
   gap: 7px;
+  white-space: nowrap;
   font-size: 13.5px;
   color: #d3dcf0;
 }
@@ -1137,7 +1161,42 @@ textarea {
 }
 
 /* ==================== RESPONSIVE ==================== */
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
+  nav.main ul {
+    gap: 16px;
+  }
+
+  nav.main a {
+    font-size: 13px;
+  }
+
+  .brand .name {
+    font-size: 20px;
+  }
+
+  .brand svg {
+    width: 60px;
+    height: 46px;
+  }
+
+  footer .wrap {
+    gap: 18px;
+  }
+
+  .svc h3 {
+    font-size: 12px;
+  }
+
+  .motto {
+    font-size: 19px;
+  }
+
+  .touch .item {
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 960px) {
   .services {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -1248,6 +1307,10 @@ textarea {
     grid-column: 1 / -1;
   }
 
+  .touch .wrap {
+    padding-left: 0;
+  }
+
   .touch .item {
     border-left: 0;
     padding: 0;
@@ -1323,7 +1386,7 @@ textarea {
   }
 
   .gallery button {
-    height: 115px;
+    height: auto;
   }
 
   .team {
@@ -1355,6 +1418,11 @@ textarea {
     grid-column: 1 / -1;
   }
 
+  footer .wrap > div:not(.motto-wrap) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
   .motto {
     font-size: 22px;
   }
@@ -1377,5 +1445,302 @@ textarea {
     font-size: 22px;
     box-shadow: var(--shadow-lg);
     z-index: 60;
+  }
+}
+
+/* ==================== DESKTOP: MOCKUP HEIGHTS & SPACING ==================== */
+/* Compact vertical rhythm taken from the reference mockup (measured at 1024px). */
+@media (min-width: 961px) {
+  /* Top bar: 30px */
+  .topbar {
+    font-size: 12px;
+  }
+
+  .topbar .container {
+    padding: 4px 0;
+  }
+
+  .social a {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+
+  /* Header: ~67px */
+  header.site .container {
+    padding: 6px 0;
+  }
+
+  header .brand svg {
+    width: 66px;
+    height: 50px;
+  }
+
+  header .cta.btn {
+    padding: 8px 20px;
+  }
+
+  /* Hero: ~288px including the wave */
+  .hero {
+    min-height: 288px;
+    padding: 0;
+  }
+
+  .hero .container {
+    padding: 34px 0 50px;
+  }
+
+  .hero .eyebrow {
+    font-size: 13px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+    line-height: 1.04;
+    margin: 8px 0 12px;
+  }
+
+  .hero p {
+    font-size: 17px;
+    margin-bottom: 18px;
+  }
+
+  .hero .btn {
+    padding: 7px 22px;
+    font-size: 13.5px;
+  }
+
+  .hero-wave {
+    height: 62px;
+  }
+
+  /* Section titles */
+  .title {
+    margin-bottom: 10px;
+  }
+
+  .title.compact {
+    margin-bottom: 6px;
+  }
+
+  .title h2 {
+    font-size: 23px;
+    line-height: 1.1;
+  }
+
+  #services .title h2 {
+    font-size: 28px;
+  }
+
+  .title p {
+    font-size: 13.5px;
+    line-height: 1.25;
+    margin-top: 0;
+  }
+
+  /* Services: cards ~155px (image 82px) */
+  #services {
+    padding: 6px 0 18px;
+  }
+
+  .services {
+    gap: 12px;
+  }
+
+  .svc .pic {
+    height: 82px;
+  }
+
+  .svc .pic::after {
+    bottom: -16px;
+  }
+
+  .svc .body {
+    padding: 4px 6px 8px;
+  }
+
+  .svc .ico {
+    font-size: 22px;
+    margin-bottom: 3px;
+  }
+
+  .svc h3 {
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+
+  /* About: ~226px tall */
+  .about {
+    padding: 0 0 8px;
+  }
+
+  .about .pic {
+    min-height: 226px;
+  }
+
+  .about .text {
+    padding: 6px 6% 6px 5%;
+  }
+
+  .about h2 {
+    font-size: 28px;
+    line-height: 1.05;
+    margin: 2px 0 8px;
+  }
+
+  .about p {
+    font-size: 13.8px;
+    line-height: 1.26;
+    margin-bottom: 6px;
+  }
+
+  .about .promise {
+    margin-bottom: 10px;
+  }
+
+  .about .btn {
+    padding: 6px 18px;
+    font-size: 13px;
+  }
+
+  /* Leadership team: cards ~132px (photo ~89px) */
+  .team-section {
+    padding: 6px 0 8px;
+  }
+
+  .team {
+    gap: 14px;
+    max-width: 910px;
+    margin-inline: auto;
+  }
+
+  .member {
+    padding: 0 0 8px;
+  }
+
+  .member .portrait {
+    height: 89px;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .member .portrait {
+    background: #eff0f7;
+  }
+
+  .member .portrait img {
+    height: 150%;
+    object-fit: contain;
+    object-position: center top;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  }
+
+  .member-info {
+    padding: 6px 4px 0;
+  }
+
+  .member h3 {
+    font-size: 12.5px;
+  }
+
+  .member p {
+    font-size: 12px;
+    margin-top: 0;
+  }
+
+  /* Clients: logos ~47px */
+  .clients-section {
+    padding: 4px 0 4px;
+  }
+
+  .clients {
+    gap: 6px;
+  }
+
+  .client {
+    height: 47px;
+    padding: 4px 8px;
+  }
+
+  .client svg {
+    max-height: 38px;
+  }
+
+  /* Gallery: images ~82px */
+  .gallery-section {
+    padding: 4px 0 10px;
+  }
+
+  .gallery {
+    gap: 8px;
+  }
+
+  .gallery button {
+    aspect-ratio: auto;
+    height: 82px;
+  }
+
+  /* Get in Touch: ~100px */
+  .touch {
+    padding: 10px 0;
+  }
+
+  .touch .wrap {
+    grid-template-columns: 2fr repeat(3, 1fr);
+  }
+
+  .touch .lead p {
+    white-space: nowrap;
+  }
+
+  .touch h2 {
+    font-size: 24px;
+    line-height: 1.15;
+  }
+
+  .touch .lead p {
+    font-size: 12.5px;
+    margin: 2px 0 8px;
+  }
+
+  .touch .btn-sm {
+    padding: 5px 16px;
+    font-size: 13px;
+  }
+
+  .touch .item {
+    padding: 4px 14px 4px 22px;
+    font-size: 13px;
+  }
+
+  .touch .item svg {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .touch .item b {
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  /* Footer: ~124px + 49px bottom bar */
+  footer .wrap {
+    padding: 16px 0 12px;
+  }
+
+  footer h4 {
+    font-size: 13.5px;
+    margin-bottom: 8px;
+  }
+
+  footer ul {
+    gap: 1px;
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  .copy .container {
+    padding: 14px 0;
   }
 }
