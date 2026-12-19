@@ -1,0 +1,50 @@
+name: Security, Build & Audit CI
+
+on:
+  push:
+    branches: [main, "arena/**"]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly dependency audit (Dependency Management)
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  security-and-build:
+    name: Audit, Security Tests & Frontend Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Install backend dependencies
+        run: npm --prefix backend ci
+
+      - name: Dependency Vulnerability Audit (High/Critical)
+        run: npm run audit:all
+
+      - name: Run Backend Security & RBAC Test Suite
+        run: npm run test:security
+
+      - name: Verify Production Frontend Build
+        run: npm run build
+
+      - name: Check for accidentally committed secrets or .env files
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$'; then
+            echo "ERROR: Real .env file committed to repository!"
+            exit 1
+          fi
