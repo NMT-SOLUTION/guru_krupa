@@ -2,12 +2,12 @@ import galleryFleetImg from '../assets/gallery-fleet.jpg';
 import galleryPortTerminalImg from '../assets/gallery-port-terminal.jpg';
 import galleryTeamOpsImg from '../assets/gallery-team-ops.jpg';
 import aboutVisualImg from '../assets/hero.jpg';
-import planeImg from '../assets/plane.jpg';
 import serviceImportExportImg from '../assets/service-import-export.jpg';
 import serviceIndustrialImg from '../assets/service-industrial.jpg';
 import serviceMaintenanceImg from '../assets/service-maintenance.jpg';
 import serviceProcurementImg from '../assets/service-procurement.jpg';
 import serviceTransportImg from '../assets/service-transport.jpg';
+import serviceTravelImg from '../assets/service-travel.jpg';
 import serviceWarehouseImg from '../assets/service-warehouse.jpg';
 import teamAmitImg from '../assets/team-amit.jpg';
 import teamNehaImg from '../assets/team-neha.jpg';
@@ -51,7 +51,7 @@ export const SERVICES = [
     id: 'travels-tourism',
     title: 'Travels & Tourism',
     icon: 'plane',
-    image: planeImg,
+    image: serviceTravelImg,
     alt: 'Passenger airplane ascending in blue sky',
   },
   {
@@ -59,6 +59,7 @@ export const SERVICES = [
     title: 'Maintenance & Facility Management',
     icon: 'gear',
     image: serviceMaintenanceImg,
+    imagePosition: 'center 20%',
     alt: 'Facility maintenance engineer wearing a yellow hard hat',
   },
   {
@@ -155,7 +156,7 @@ export const GALLERY_ITEMS = [
   },
   {
     id: 'aviation',
-    src: planeImg,
+    src: serviceTravelImg,
     alt: 'Commercial aircraft in flight for travels and air cargo',
   },
   {

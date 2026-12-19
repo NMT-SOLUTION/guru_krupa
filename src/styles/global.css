@@ -300,24 +300,41 @@ nav.main a.active::after {
 .hero {
   position: relative;
   color: #ffffff;
-  min-height: 525px;
+  min-height: 480px;
   display: flex;
   align-items: center;
   overflow: hidden;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(7, 25, 63, 0.94) 0%,
-      rgba(9, 31, 77, 0.82) 34%,
-      rgba(10, 34, 82, 0.28) 58%,
-      rgba(10, 34, 82, 0.04) 82%
-    ),
-    url("../assets/hero-banner.jpg") center right / cover no-repeat;
+  background: linear-gradient(180deg, #000c2c 0%, #022150 55%, #000c2c 100%);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 25, 63, 0.94) 0%,
+    rgba(9, 31, 77, 0.82) 38%,
+    rgba(10, 34, 82, 0.28) 62%,
+    rgba(10, 34, 82, 0.04) 84%
+  );
 }
 
 .hero .container {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   padding: 58px 0 112px;
 }
 
@@ -328,7 +345,7 @@ nav.main a.active::after {
   bottom: -1px;
   width: 100%;
   height: 92px;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
   display: block;
 }
@@ -1350,14 +1367,19 @@ textarea {
 
   .hero {
     min-height: 480px;
-    background:
-      linear-gradient(
-        180deg,
-        rgba(7, 25, 63, 0.92) 0%,
-        rgba(9, 31, 77, 0.78) 54%,
-        rgba(9, 31, 77, 0.36) 100%
-      ),
-      url("../assets/hero-banner.jpg") 68% center / cover no-repeat;
+  }
+
+  .hero-bg {
+    object-position: 68% center;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 25, 63, 0.92) 0%,
+      rgba(9, 31, 77, 0.78) 54%,
+      rgba(9, 31, 77, 0.36) 100%
+    );
   }
 
   .hero-wave {
@@ -1482,20 +1504,48 @@ textarea {
 
   /* Hero: ~288px including the wave */
   /* Show the whole scene (plane, map, ship, truck, road) on the right,
-     like the mockup, instead of a cropped middle strip. */
+     with a feathered left-edge alpha mask so there is no seam between text and image. */
   .hero {
     min-height: clamp(288px, 28vw, 420px);
     padding: 0;
-    background:
-      linear-gradient(
-        90deg,
-        rgba(2, 16, 50, 0.96) 0%,
-        rgba(4, 22, 62, 0.82) 30%,
-        rgba(4, 22, 62, 0.2) 50%,
-        rgba(4, 22, 62, 0) 62%
-      ),
-      url("../assets/hero-banner.jpg") right bottom / auto 115% no-repeat,
-      linear-gradient(180deg, #000c2c 0%, #022150 55%, #000c2c 100%);
+    background: linear-gradient(180deg, #000c2c 0%, #022150 55%, #000c2c 100%);
+  }
+
+  .hero-bg {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: auto;
+    height: 115%;
+    max-width: none;
+    object-fit: initial;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) 6%,
+      rgba(0, 0, 0, 0.28) 18%,
+      rgba(0, 0, 0, 0.76) 30%,
+      #000000 42%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) 6%,
+      rgba(0, 0, 0, 0.28) 18%,
+      rgba(0, 0, 0, 0.76) 30%,
+      #000000 42%
+    );
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(2, 16, 50, 0.94) 0%,
+      rgba(4, 22, 62, 0.76) 28%,
+      rgba(4, 22, 62, 0.18) 48%,
+      rgba(4, 22, 62, 0) 62%
+    );
   }
 
   .hero .container {
@@ -1634,10 +1684,7 @@ textarea {
     height: 89px;
     border-radius: 0;
     border: 0;
-  }
-
-  .member .portrait {
-    background: #eff0f7;
+    background: #f4f6fa;
   }
 
   .member .portrait img {

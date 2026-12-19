@@ -1,0 +1,89 @@
+# Hardened Docker Compose Stack (IaC Security: isolated internal DB network,
+# dropped Linux capabilities, no-new-privileges, healthchecks, non-root services)
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gurukrupa}
+      POSTGRES_USER: ${POSTGRES_USER:-gurukrupa_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - internal_db
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gurukrupa_app} -d ${POSTGRES_DB:-gurukrupa}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4000
+      TRUST_PROXY: 1
+      FORCE_HTTPS: ${FORCE_HTTPS:-false}
+      DATABASE_URL: postgres://${POSTGRES_USER:-gurukrupa_app}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-gurukrupa}
+      DB_DRIVER: pg
+      DB_SSL: ${DB_SSL:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?Set 64+ char JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?Set 64+ char JWT_REFRESH_SECRET}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:?Set 64-hex-char DATA_ENCRYPTION_KEY}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@gurukrupaglobal.in}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:?Set strong SEED_ADMIN_PASSWORD}
+    volumes:
+      - backend_uploads:/app/uploads
+      - backend_backups:/app/backups
+    networks:
+      - internal_db
+      - edge
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:8080"
+    networks:
+      - edge
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+
+volumes:
+  pg_data:
+  backend_uploads:
+  backend_backups:
+
+networks:
+  internal_db:
+    internal: true
+  edge:
+    driver: bridge
