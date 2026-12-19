@@ -1,18 +1,19 @@
 import { useEffect } from 'react';
+import { Icon } from './Icons';
 
-export default function Lightbox({ image, onClose }) {
+export default function Lightbox({ image, onClose, onPrev, onNext }) {
   useEffect(() => {
     if (!image) return;
 
     function handleKeyDown(event) {
-      if (event.key === 'Escape') {
-        onClose();
-      }
+      if (event.key === 'Escape') onClose();
+      if (event.key === 'ArrowLeft') onPrev?.();
+      if (event.key === 'ArrowRight') onNext?.();
     }
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [image, onClose]);
+  }, [image, onClose, onPrev, onNext]);
 
   if (!image) return null;
 
@@ -38,7 +39,33 @@ export default function Lightbox({ image, onClose }) {
       >
         &times;
       </button>
-      <img id="lbImg" src={image.src} alt={image.alt} />
+
+      {onPrev && (
+        <button
+          type="button"
+          className="lb-nav prev"
+          aria-label="Previous image"
+          onClick={onPrev}
+        >
+          <Icon name="left" />
+        </button>
+      )}
+
+      <figure className="lb-figure">
+        <img id="lbImg" src={image.src} alt={image.alt} />
+        <figcaption>{image.alt}</figcaption>
+      </figure>
+
+      {onNext && (
+        <button
+          type="button"
+          className="lb-nav next"
+          aria-label="Next image"
+          onClick={onNext}
+        >
+          <Icon name="right" />
+        </button>
+      )}
     </div>
   );
 }

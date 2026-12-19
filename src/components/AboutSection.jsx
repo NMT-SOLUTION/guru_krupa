@@ -2,7 +2,7 @@ import { ABOUT } from '../data/siteData';
 import { Icon } from './Icons';
 import Reveal from './Reveal';
 
-export default function AboutSection() {
+export default function AboutSection({ onOpenContact }) {
   return (
     <section className="about" id="about">
       <div className="wrap">
@@ -17,15 +17,14 @@ export default function AboutSection() {
             {ABOUT.headingLine2}
           </h2>
           <p>{ABOUT.description}</p>
-          <div className="values">
-            {ABOUT.values.map((value) => (
-              <span key={value}>{value}</span>
-            ))}
-          </div>
-          <p>{ABOUT.promise}</p>
-          <a href="#contact" className="btn btn-gold btn-sm">
+          <p className="promise">{ABOUT.promise}</p>
+          <button
+            type="button"
+            className="btn btn-gold btn-sm"
+            onClick={() => onOpenContact()}
+          >
             Know More <Icon name="arrow" />
-          </a>
+          </button>
         </Reveal>
       </div>
     </section>

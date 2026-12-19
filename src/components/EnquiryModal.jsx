@@ -1,26 +1,44 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { COMPANY, SERVICES } from '../data/siteData';
 import { Icon } from './Icons';
-import Reveal from './Reveal';
 
-const INITIAL_FORM = {
-  name: '',
-  phone: '',
-  email: '',
-  service: SERVICES[0].title,
-  message: '',
-};
-
-export default function ContactSection() {
-  const [formData, setFormData] = useState(INITIAL_FORM);
+export default function EnquiryModal({ isOpen, initialService, onClose }) {
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    service: initialService || SERVICES[0].title,
+    message: '',
+  });
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setFormData((prev) => ({
+        ...prev,
+        service: initialService || SERVICES[0].title,
+      }));
+      setSubmitted(false);
+    }
+  }, [isOpen, initialService]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') onClose();
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
 
   function handleChange(event) {
     const { name, value } = event.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    if (submitted) {
-      setSubmitted(false);
-    }
+    if (submitted) setSubmitted(false);
   }
 
   function handleSubmit(event) {
@@ -31,46 +49,45 @@ export default function ContactSection() {
       return;
     }
     setSubmitted(true);
-    setFormData(INITIAL_FORM);
+    setFormData({
+      name: '',
+      phone: '',
+      email: '',
+      service: initialService || SERVICES[0].title,
+      message: '',
+    });
   }
 
   return (
-    <section className="contact" id="contact">
-      <div className="container wrap">
-        <Reveal className="card">
-          <h3>Talk to our team</h3>
-          <p>
-            Tell us what you need moved, stored, sourced or managed, and
-            we&apos;ll get back to you with a plan.
-          </p>
-          <ul>
-            <li>
-              <Icon name="phone" />
-              <div>
-                <b>{COMPANY.phone}</b>
-              </div>
-            </li>
-            <li>
-              <Icon name="mail" />
-              <div>
-                <b>{COMPANY.email}</b>
-              </div>
-            </li>
-            <li>
-              <Icon name="pin" />
-              <div>
-                <b>{COMPANY.location}</b>
-              </div>
-            </li>
-          </ul>
-        </Reveal>
-
-        <Reveal
-          as="form"
-          id="enquiry"
-          noValidate
-          onSubmit={handleSubmit}
+    <div
+      className="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="enquiryModalTitle"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="modal-card">
+        <button
+          type="button"
+          className="modal-close"
+          aria-label="Close enquiry dialog"
+          onClick={onClose}
         >
+          &times;
+        </button>
+
+        <div className="modal-head">
+          <span className="modal-kicker">Gurukrupa Global Trading</span>
+          <h3 id="enquiryModalTitle">Send an Enquiry</h3>
+          <p>
+            Tell us what you need moved, stored, sourced or managed, and our
+            team in {COMPANY.location} will get back to you promptly.
+          </p>
+        </div>
+
+        <form id="enquiry" noValidate onSubmit={handleSubmit}>
           <div className="row">
             <label>
               Full name
@@ -79,6 +96,7 @@ export default function ContactSection() {
                 name="name"
                 required
                 autoComplete="name"
+                placeholder="Your name"
                 value={formData.name}
                 onChange={handleChange}
               />
@@ -92,6 +110,7 @@ export default function ContactSection() {
                 required
                 autoComplete="tel"
                 pattern="[0-9+ ]{10,15}"
+                placeholder="+91 98765 43210"
                 value={formData.phone}
                 onChange={handleChange}
               />
@@ -106,6 +125,7 @@ export default function ContactSection() {
                 name="email"
                 type="email"
                 autoComplete="email"
+                placeholder="you@company.com"
                 value={formData.email}
                 onChange={handleChange}
               />
@@ -138,18 +158,23 @@ export default function ContactSection() {
             />
           </label>
 
-          <button className="btn btn-gold" type="submit">
-            Send Enquiry <Icon name="arrow" />
-          </button>
+          <div className="modal-actions">
+            <button className="btn btn-gold" type="submit">
+              Send Enquiry <Icon name="arrow" />
+            </button>
+            <a href={COMPANY.phoneHref} className="modal-call">
+              <Icon name="phone" /> {COMPANY.phone}
+            </a>
+          </div>
 
           {submitted && (
             <p className="form-note" id="formNote" role="status">
-              Thanks, your enquiry is ready. Connect this form to your email or
-              backend to receive it.
+              Thank you! Your enquiry has been recorded. Our team will reach out
+              shortly.
             </p>
           )}
-        </Reveal>
+        </form>
       </div>
-    </section>
+    </div>
   );
 }

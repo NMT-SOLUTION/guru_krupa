@@ -2,7 +2,7 @@ import { SERVICES } from '../data/siteData';
 import { Icon } from './Icons';
 import Reveal from './Reveal';
 
-export default function ServicesSection() {
+export default function ServicesSection({ onSelectService }) {
   return (
     <section id="services">
       <div className="container">
@@ -13,17 +13,23 @@ export default function ServicesSection() {
 
         <div className="services">
           {SERVICES.map((service) => (
-            <Reveal as="article" key={service.id} className="svc">
+            <Reveal
+              as="article"
+              key={service.id}
+              className="svc"
+              onClick={() => onSelectService(service.title)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  onSelectService(service.title);
+                }
+              }}
+              aria-label={`Enquire about ${service.title}`}
+            >
               <div className="pic">
-                {service.image ? (
-                  <img
-                    src={service.image}
-                    alt={service.alt}
-                    loading="lazy"
-                  />
-                ) : (
-                  <Icon name={service.icon} />
-                )}
+                <img src={service.image} alt={service.alt} loading="lazy" />
               </div>
               <div className="body">
                 <div className="ico">
