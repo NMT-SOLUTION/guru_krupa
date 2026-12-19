@@ -1,16 +1,20 @@
 import { COMPANY } from '../data/siteData';
 import { Icon } from './Icons';
 
-export default function TouchStrip() {
+export default function TouchStrip({ onOpenContact }) {
   return (
-    <section className="touch">
+    <section className="touch" id="contact">
       <div className="container wrap">
         <div className="lead">
           <h2>Get in Touch</h2>
           <p>Let&apos;s build a stronger, more connected future together.</p>
-          <a href="#contact" className="btn btn-gold btn-sm">
+          <button
+            type="button"
+            className="btn btn-gold btn-sm"
+            onClick={() => onOpenContact()}
+          >
             Contact Us <Icon name="arrow" />
-          </a>
+          </button>
         </div>
 
         <a className="item" href={COMPANY.phoneHref}>

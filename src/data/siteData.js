@@ -1,9 +1,18 @@
-import globeImg from '../assets/globe.jpg';
-import heroImg from '../assets/hero.jpg';
+import galleryFleetImg from '../assets/gallery-fleet.jpg';
+import galleryPortTerminalImg from '../assets/gallery-port-terminal.jpg';
+import galleryTeamOpsImg from '../assets/gallery-team-ops.jpg';
+import aboutVisualImg from '../assets/hero.jpg';
 import planeImg from '../assets/plane.jpg';
-import portImg from '../assets/port.jpg';
-import shipImg from '../assets/ship.jpg';
-import trucksImg from '../assets/trucks.jpg';
+import serviceImportExportImg from '../assets/service-import-export.jpg';
+import serviceIndustrialImg from '../assets/service-industrial.jpg';
+import serviceMaintenanceImg from '../assets/service-maintenance.jpg';
+import serviceProcurementImg from '../assets/service-procurement.jpg';
+import serviceTransportImg from '../assets/service-transport.jpg';
+import serviceWarehouseImg from '../assets/service-warehouse.jpg';
+import teamAmitImg from '../assets/team-amit.jpg';
+import teamNehaImg from '../assets/team-neha.jpg';
+import teamPriyaImg from '../assets/team-priya.jpg';
+import teamRahulImg from '../assets/team-rahul.jpg';
 
 export const COMPANY = {
   brandName: 'GURUKRUPA',
@@ -28,44 +37,50 @@ export const SERVICES = [
     id: 'transportation-logistics',
     title: 'Transportation & Logistics',
     icon: 'truck',
-    image: trucksImg,
-    alt: 'Trucks carrying containers',
+    image: serviceTransportImg,
+    alt: 'Modern white cargo truck on a sunlit highway',
   },
   {
     id: 'warehousing-distribution',
     title: 'Warehousing & Distribution',
     icon: 'box',
+    image: serviceWarehouseImg,
+    alt: 'Modern logistics warehouse with pallet racking',
   },
   {
     id: 'travels-tourism',
     title: 'Travels & Tourism',
     icon: 'plane',
     image: planeImg,
-    alt: 'Passenger plane taking off',
+    alt: 'Passenger airplane ascending in blue sky',
   },
   {
     id: 'maintenance-facility',
     title: 'Maintenance & Facility Management',
     icon: 'gear',
+    image: serviceMaintenanceImg,
+    alt: 'Facility maintenance engineer wearing a yellow hard hat',
   },
   {
     id: 'import-export',
     title: 'Import & Export',
     icon: 'ship',
-    image: shipImg,
-    alt: 'Container ship at sea',
+    image: serviceImportExportImg,
+    alt: 'Cargo container ship sailing on open blue sea',
   },
   {
     id: 'industrial-supplies',
     title: 'Industrial & Commercial Supplies',
-    icon: 'factory',
-    image: portImg,
-    alt: 'Port cranes and containers',
+    icon: 'cube',
+    image: serviceIndustrialImg,
+    alt: 'Industrial distribution hall stocked with commercial supplies',
   },
   {
     id: 'procurement',
     title: 'Procurement',
     icon: 'hand',
+    image: serviceProcurementImg,
+    alt: 'Business executives shaking hands on a procurement deal',
   },
 ];
 
@@ -85,36 +100,79 @@ export const ABOUT = {
   headingLine2: 'Solutions Partner',
   description:
     'Gurukrupa Global Trading is a Pune-based company offering transportation and logistics, warehousing and distribution, travels and tourism, maintenance and facility management, import, export and general trading, and industrial supplies.',
-  values: ['Quality', 'Reliability', 'Excellence'],
-  promise: 'Our promise is simple: Quality, Reliability and Excellence.',
-  image: heroImg,
-  imageAlt: 'Globe, cargo ship, plane and trucks at a port',
+  promise: 'Our promise is simple — Quality, Reliability and Excellence.',
+  image: aboutVisualImg,
+  imageAlt: 'Global trade network with cargo ship, airplane, and trucks at port',
 };
 
 export const TEAM_MEMBERS = [
-  { initials: 'RS', name: 'Mr. Rahul Sharma', role: 'Managing Director' },
-  { initials: 'PM', name: 'Ms. Priya Mehta', role: 'Business Head' },
-  { initials: 'AV', name: 'Mr. Amit Verma', role: 'Operations Head' },
-  { initials: 'ND', name: 'Ms. Neha Deshpande', role: 'Strategy Head' },
+  {
+    id: 'rahul-sharma',
+    name: 'Mr. Rahul Sharma',
+    role: 'Managing Director',
+    photo: teamRahulImg,
+  },
+  {
+    id: 'priya-mehta',
+    name: 'Ms. Priya Mehta',
+    role: 'Business Head',
+    photo: teamPriyaImg,
+  },
+  {
+    id: 'amit-verma',
+    name: 'Mr. Amit Verma',
+    role: 'Operations Head',
+    photo: teamAmitImg,
+  },
+  {
+    id: 'neha-deshpande',
+    name: 'Ms. Neha Deshpande',
+    role: 'Strategy Head',
+    photo: teamNehaImg,
+  },
 ];
 
 export const CLIENTS = [
-  'Client logo 1',
-  'Client logo 2',
-  'Client logo 3',
-  'Client logo 4',
-  'Client logo 5',
-  'Client logo 6',
-  'Client logo 7',
+  { id: 'tata', name: 'Tata' },
+  { id: 'reliance', name: 'Reliance Industries Limited' },
+  { id: 'mahindra', name: 'Mahindra' },
+  { id: 'godrej', name: 'Godrej' },
+  { id: 'tesco', name: 'Tesco' },
+  { id: 'amazon', name: 'Amazon' },
+  { id: 'flipkart', name: 'Flipkart' },
 ];
 
 export const GALLERY_ITEMS = [
-  { id: 'trucks', src: trucksImg, alt: 'Trucks on the dock' },
-  { id: 'port', src: portImg, alt: 'Port cranes' },
-  { id: 'plane', src: planeImg, alt: 'Plane in flight' },
-  { id: 'ship', src: shipImg, alt: 'Container ship' },
-  { id: 'globe', src: globeImg, alt: 'Global network' },
-  { id: 'hero', src: heroImg, alt: 'Port with ship, plane and trucks' },
+  {
+    id: 'fleet',
+    src: galleryFleetImg,
+    alt: 'Fleet of white freight trucks parked at logistics hub',
+  },
+  {
+    id: 'warehouse',
+    src: serviceWarehouseImg,
+    alt: 'High-bay warehousing and pallet distribution aisle',
+  },
+  {
+    id: 'aviation',
+    src: planeImg,
+    alt: 'Commercial aircraft in flight for travels and air cargo',
+  },
+  {
+    id: 'maritime',
+    src: serviceImportExportImg,
+    alt: 'Container ship crossing international trade waters',
+  },
+  {
+    id: 'operations-team',
+    src: galleryTeamOpsImg,
+    alt: 'Engineering and facility operations team reviewing plans',
+  },
+  {
+    id: 'port-terminal',
+    src: galleryPortTerminalImg,
+    alt: 'Port container terminal and gantry crane operations',
+  },
 ];
 
 export const FOOTER_QUICK_LINKS = [

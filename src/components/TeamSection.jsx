@@ -3,7 +3,7 @@ import Reveal from './Reveal';
 
 export default function TeamSection() {
   return (
-    <section id="team">
+    <section id="team" className="team-section">
       <div className="container">
         <Reveal className="title">
           <h2>Our Leadership Team</h2>
@@ -12,12 +12,14 @@ export default function TeamSection() {
 
         <div className="team">
           {TEAM_MEMBERS.map((member) => (
-            <Reveal key={member.name} className="member">
-              <div className="avatar">
-                <span>{member.initials}</span>
+            <Reveal key={member.id} className="member">
+              <div className="portrait">
+                <img src={member.photo} alt={member.name} loading="lazy" />
               </div>
-              <h3>{member.name}</h3>
-              <p>{member.role}</p>
+              <div className="member-info">
+                <h3>{member.name}</h3>
+                <p>{member.role}</p>
+              </div>
             </Reveal>
           ))}
         </div>

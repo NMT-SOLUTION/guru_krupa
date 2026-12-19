@@ -47,6 +47,26 @@ const ICON_PATHS = {
       d="m6 15 6-6 6 6"
     />
   ),
+  left: (
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="m15 6-6 6 6 6"
+    />
+  ),
+  right: (
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="m9 6 6 6-6 6"
+    />
+  ),
   fb: (
     <path
       fill="currentColor"
@@ -66,18 +86,33 @@ const ICON_PATHS = {
     />
   ),
   truck: (
-    <path
-      fill="currentColor"
-      d="M2 5h12v9H2zm13 3h4l3 3.5V14h-7zM6 15.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zm11 0a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4z"
-    />
+    <>
+      <path
+        fill="currentColor"
+        d="M2 5.5A1.5 1.5 0 0 1 3.5 4h10A1.5 1.5 0 0 1 15 5.5V15H2V5.5zm14 2.5h3.2a1.5 1.5 0 0 1 1.15.54l1.8 2.16c.23.27.35.61.35.96V15h-6.5V8zm1.5 2v2h3.2l-1.2-2h-2z"
+      />
+      <circle cx="6.5" cy="17.5" r="2.2" fill="currentColor" />
+      <circle cx="17.5" cy="17.5" r="2.2" fill="currentColor" />
+    </>
   ),
   box: (
     <path
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
+      strokeLinecap="round"
       strokeLinejoin="round"
-      d="M12 2.5 21 7v10l-9 4.5L3 17V7zM3 7l9 4.5L21 7M12 11.5v10M7.5 4.8l9 4.5"
+      d="M12 2.8 20.5 7.2v9.6L12 21.2l-8.5-4.4V7.2L12 2.8zm0 8.8 8.5-4.4M12 11.6 3.5 7.2M12 11.6v9.6M7.6 5.1l8.6 4.4"
+    />
+  ),
+  cube: (
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M12 2.6 20.2 7v10L12 21.4 3.8 17V7L12 2.6zm0 9 8.2-4.6M12 11.6 3.8 7M12 11.6v9.8"
     />
   ),
   plane: (
@@ -95,29 +130,23 @@ const ICON_PATHS = {
   ship: (
     <path
       fill="currentColor"
-      d="M10 2h4v3h3v5l3 1-2.5 7h-11L4 11l3-1V5h3zm-1 5v2.3l3-1 3 1V7zM3 20c1.5 0 2.5-1 4.5-1s3 1 4.5 1 2.5-1 4.5-1 3 1 4.5 1v2c-1.5 0-2.5-1-4.5-1s-3 1-4.5 1-2.5-1-4.5-1-3 1-4.5 1z"
-    />
-  ),
-  factory: (
-    <path
-      fill="currentColor"
-      d="M2 21V10l6 3.5V10l6 3.5V4h4l2 17zm4-4v2h3v-2zm6 0v2h3v-2z"
+      d="M10 2.5h4V5h3v4.5l3 1.1-2.3 6.9H6.3L4 10.6l3-1.1V5h3V2.5zm-1 4.5v2l3-1 3 1V7H9zM3 19.6c1.5 0 2.5-1 4.5-1s3 1 4.5 1 2.5-1 4.5-1 3 1 4.5 1v1.9c-1.5 0-2.5-1-4.5-1s-3 1-4.5 1-2.5-1-4.5-1-3 1-4.5 1v-1.9z"
     />
   ),
   hand: (
     <path
-      fill="currentColor"
-      d="M12.6 5.2 9.9 7.8a1.4 1.4 0 0 0 2 2l1.8-1.7 5 4.7 2.3-2.2V5l-2.4 1.5zM2 5v6.5l1.4 1.3 4.7 4.6a1.4 1.4 0 0 0 2-2l.6.6a1.4 1.4 0 0 0 2-2l.6.6a1.4 1.4 0 0 0 2-2l.4.4a1.4 1.4 0 0 0 2-1.9l-4.1-3.9-1.8 1.7a3.4 3.4 0 0 1-4.8-4.8L10.7 3H8L4.4 6.4z"
-    />
-  ),
-  check: (
-    <path
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.6"
+      strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
-      d="m5 12 5 5 9-10"
+      d="M2.5 9.5 6.5 5.5l4.2 1.8 3.1-1.8 4.2 1.5 3.5 2.5-2.8 5.2-2.2 1.3m-14-6.5 2.5 5.2 4.3 3.4a1.6 1.6 0 0 0 2.2-.2l4.8-4.1a1.4 1.4 0 0 0-.1-2.1l-3.4-2.5-2.4 2a1.7 1.7 0 0 1-2.3-.2l-.5-.6"
+    />
+  ),
+  heart: (
+    <path
+      fill="#e53935"
+      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
     />
   ),
 };
@@ -135,35 +164,87 @@ export function Icon({ name, className = 'i', ...props }) {
   );
 }
 
-export function BrandLogo(props) {
-  const gradientId = useId();
+export function BrandLogo({ variant = 'default', ...props }) {
+  const globeId = useId();
+  const goldId = useId();
+  const isLight = variant === 'light';
 
   return (
-    <svg viewBox="0 0 80 64" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 88 68" aria-hidden="true" {...props}>
       <defs>
-        <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#2d6fd1" />
-          <stop offset="1" stopColor="#0b2150" />
+        <linearGradient id={globeId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={isLight ? '#2d63b8' : '#1b478e'} />
+          <stop offset="1" stopColor={isLight ? '#102c66' : '#081b44'} />
+        </linearGradient>
+        <linearGradient id={goldId} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#d98b0c" />
+          <stop offset="0.55" stopColor="#f6be34" />
+          <stop offset="1" stopColor="#ffe17d" />
         </linearGradient>
       </defs>
-      <circle cx="36" cy="34" r="22" fill={`url(#${gradientId})`} />
+
+      {/* Outer subtle back arc */}
       <path
-        d="M22 26c5-1 7 3 11 2s4-6 9-5 6 6 9 5M18 36c6 0 8 3 13 2s6-5 11-4 7 5 12 4M24 46c4-1 7 1 10 0"
-        stroke="#9cc3ff"
-        strokeWidth="1.4"
+        d="M12 41C16 20 38 11 58 17"
         fill="none"
-        opacity=".8"
+        stroke={isLight ? '#9ec0f2' : '#c5d6f0'}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+
+      {/* Globe sphere */}
+      <circle
+        cx="41"
+        cy="36"
+        r="21"
+        fill={isLight ? '#e9f1ff' : `url(#${globeId})`}
+        stroke={isLight ? '#f5b82e' : 'none'}
+        strokeWidth={isLight ? '1.2' : '0'}
+      />
+
+      {/* Stylized continents */}
+      <path
+        d="M28 24c4-2 9-1 11 2s-2 5 2 7 6 1 8 4-3 7-7 6-5-3-9-2-6 4-9 1 0-7 2-10 0-6 2-8z"
+        fill={isLight ? '#14326d' : '#e6f0ff'}
+        opacity="0.92"
       />
       <path
-        d="M6 44c10 14 40 16 58-6"
-        stroke="#f5b82e"
-        strokeWidth="4.5"
+        d="M47 22c3 1 8 4 9 8s-2 8-5 8-4-3-6-5-2-6 0-8 1-3 2-3z"
+        fill={isLight ? '#1d4592' : '#b7d4ff'}
+        opacity="0.88"
+      />
+      <path
+        d="M34 45c4 0 8 1 11 4s-3 6-8 5-6-3-6-5 1-4 3-4z"
+        fill={isLight ? '#14326d' : '#d8e8ff'}
+        opacity="0.85"
+      />
+
+      {/* Golden orbital swoosh */}
+      <path
+        d="M9 44c11 16 44 17 65-11"
         fill="none"
+        stroke={`url(#${goldId})`}
+        strokeWidth="4.6"
         strokeLinecap="round"
       />
       <path
-        d="M56 8l14-4-6 7 7 4-3 2-7-3-6 5-2-1 3-6-4-2z"
-        fill="#f5b82e"
+        d="M14 48c14 11 41 9 58-15"
+        fill="none"
+        stroke={isLight ? '#0b2150' : '#0b2150'}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity="0.45"
+      />
+
+      {/* Swooping airplane at top right */}
+      <path
+        d="M65 10l16-6-7 9 7 4-3 2-8-3-6 5-2-1 3-6-5-2 2-2 5 1 2-3-4-2z"
+        fill={isLight ? '#f5bc33' : '#0b2150'}
+      />
+      <path
+        d="M66 10l15-6-7 8 4 2-6-1-4 4 2-5-4-2z"
+        fill={`url(#${goldId})`}
       />
     </svg>
   );

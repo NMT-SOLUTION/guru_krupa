@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import AboutSection from './components/AboutSection';
 import ClientsSection from './components/ClientsSection';
-import ContactSection from './components/ContactSection';
+import EnquiryModal from './components/EnquiryModal';
 import FloatingActions from './components/FloatingActions';
 import Footer from './components/Footer';
 import GallerySection from './components/GallerySection';
@@ -17,23 +18,39 @@ const SECTION_IDS = NAV_LINKS.map((link) => link.id);
 
 export default function App() {
   const { activeId, showToTop } = useScrollSpy(SECTION_IDS);
+  const [enquiryState, setEnquiryState] = useState({
+    open: false,
+    service: '',
+  });
+
+  function openContact(service = '') {
+    setEnquiryState({ open: true, service });
+  }
+
+  function closeContact() {
+    setEnquiryState((prev) => ({ ...prev, open: false }));
+  }
 
   return (
     <>
       <TopBar />
       <Header activeId={activeId} />
       <main>
-        <Hero />
-        <ServicesSection />
-        <AboutSection />
+        <Hero onOpenContact={openContact} />
+        <ServicesSection onSelectService={openContact} />
+        <AboutSection onOpenContact={openContact} />
         <TeamSection />
         <ClientsSection />
         <GallerySection />
-        <TouchStrip />
-        <ContactSection />
+        <TouchStrip onOpenContact={openContact} />
       </main>
       <Footer />
       <FloatingActions showToTop={showToTop} />
+      <EnquiryModal
+        isOpen={enquiryState.open}
+        initialService={enquiryState.service}
+        onClose={closeContact}
+      />
     </>
   );
 }
