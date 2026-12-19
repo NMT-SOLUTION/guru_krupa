@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { BrandLogo, Icon } from '../../shared/components/BrandIcons';
 import Button from '../../shared/components/Button';
 import StatusBadge from '../../shared/components/StatusBadge';
+import { usePageSeo } from '../../shared/hooks/usePageSeo';
 import { hasPermission, ROLE_LABELS } from '../../shared/utils/formatters';
 import { logoutUser } from '../auth/authSlice';
 import { closeSidebar, toggleSidebar } from '../ui/uiSlice';
@@ -27,6 +28,12 @@ export default function AdminLayout() {
   const { user } = useSelector((state) => state.auth);
   const { publishing } = useSelector((state) => state.dashboard);
   const { sidebarOpen } = useSelector((state) => state.ui);
+
+  usePageSeo({
+    title: 'Admin Dashboard | Gurukrupa Global Trading',
+    description: 'Gurukrupa Global Trading CMS & Security Administration.',
+    noIndex: true,
+  });
 
   const canPublish = hasPermission(user, 'content:publish');
 

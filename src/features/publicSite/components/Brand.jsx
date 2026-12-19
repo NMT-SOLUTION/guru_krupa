@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { BrandLogo } from '../../../shared/components/BrandIcons';
 
 export default function Brand({
@@ -8,7 +9,7 @@ export default function Brand({
   const showHeaderImageLogo = variant !== 'light' && Boolean(settings.logoUrl);
 
   return (
-    <a href="#home" className="brand" aria-label={ariaLabel}>
+    <Link to="/" className="brand" aria-label={ariaLabel}>
       {showHeaderImageLogo ? (
         <img
           className="brand-logo-img"
@@ -31,6 +32,6 @@ export default function Brand({
           </div>
         </>
       )}
-    </a>
+    </Link>
   );
 }

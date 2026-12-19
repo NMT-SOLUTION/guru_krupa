@@ -2,6 +2,8 @@ import { useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { uploadAdminImage } from '../../app/apiClient';
 import { addToast } from '../../features/ui/uiSlice';
+import { formatBytes } from '../utils/formatters';
+import { prepareImageForUpload } from '../utils/imageResize';
 import { Icon } from './BrandIcons';
 import Button from './Button';
 
@@ -18,14 +20,22 @@ export default function ImageUploader({
   const [uploading, setUploading] = useState(false);
 
   async function handleFileSelect(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
+    const rawFile = event.target.files?.[0];
+    if (!rawFile) return;
     setUploading(true);
     try {
-      const uploaded = await uploadAdminImage(file, folder);
+      const optimizedFile = await prepareImageForUpload(rawFile);
+      const uploaded = await uploadAdminImage(optimizedFile, folder);
       onChange(uploaded.url);
+      const resizeNote =
+        uploaded.resized || optimizedFile.size < rawFile.size
+          ? ` (auto-resized to ${uploaded.width}×${uploaded.height}, ${formatBytes(uploaded.sizeBytes)})`
+          : ` (${formatBytes(uploaded.sizeBytes)})`;
       dispatch(
-        addToast({ type: 'success', message: 'Image uploaded & verified.' })
+        addToast({
+          type: 'success',
+          message: `Image uploaded & verified${resizeNote}.`,
+        })
       );
     } catch (err) {
       dispatch(
@@ -90,7 +100,7 @@ export default function ImageUploader({
             )}
           </div>
           <small className="adm-field__help">
-            Max 5 MB &bull; Verified JPEG, PNG, or WEBP magic signature
+            Up to 15 MB &bull; Auto-resizes large photos to 1920px &bull; EXIF stripped &amp; magic-byte verified
           </small>
         </div>
       </div>

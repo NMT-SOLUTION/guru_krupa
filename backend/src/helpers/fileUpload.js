@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import multer from 'multer';
+import sharp from 'sharp';
 import { env } from '../config/env.js';
 import { ALLOWED_IMAGE_MIME_TYPES } from '../config/security.js';
 import { BadRequestError } from './AppError.js';
@@ -49,6 +50,50 @@ export function detectImageSignature(buffer) {
   return null;
 }
 
+export async function optimizeAndResizeImage(buffer, detected) {
+  const maxDim = env.UPLOAD_MAX_DIMENSION || 1920;
+
+  try {
+    // Auto-rotate from EXIF orientation, then strip all EXIF/GPS metadata on output
+    let pipeline = sharp(buffer, { limitInputPixels: 100_000_000 }).rotate();
+    const meta = await pipeline.metadata();
+
+    const origW = meta.width || 0;
+    const origH = meta.height || 0;
+    const needsResize = origW > maxDim || origH > maxDim;
+
+    if (needsResize) {
+      pipeline = pipeline.resize({
+        width: maxDim,
+        height: maxDim,
+        fit: 'inside',
+        withoutEnlargement: true,
+      });
+    }
+
+    if (detected.mime === 'image/jpeg') {
+      pipeline = pipeline.jpeg({ quality: 84, mozjpeg: true });
+    } else if (detected.mime === 'image/png') {
+      pipeline = pipeline.png({ compressionLevel: 8, adaptiveFiltering: true });
+    } else if (detected.mime === 'image/webp') {
+      pipeline = pipeline.webp({ quality: 84 });
+    }
+
+    const { data, info } = await pipeline.toBuffer({ resolveWithObject: true });
+
+    return {
+      buffer: data,
+      width: info.width,
+      height: info.height,
+      resized: needsResize,
+    };
+  } catch {
+    throw new BadRequestError(
+      'Uploaded image could not be decoded safely. Please upload a valid JPEG, PNG, or WEBP file.'
+    );
+  }
+}
+
 export async function persistVerifiedImage(file, folder = 'general') {
   if (!file || !file.buffer) {
     throw new BadRequestError('No image file uploaded.');
@@ -60,18 +105,25 @@ export async function persistVerifiedImage(file, folder = 'general') {
     );
   }
 
+  const originalSizeBytes = file.buffer.length;
+  const processed = await optimizeAndResizeImage(file.buffer, detected);
+
   const safeFolder = String(folder).replace(/[^a-z0-9_-]/gi, '') || 'general';
   const targetDir = path.join(env.UPLOAD_DIR, safeFolder);
   await fs.mkdir(targetDir, { recursive: true });
 
   const fileName = `${Date.now()}-${crypto.randomUUID()}${detected.ext}`;
   const fullPath = path.join(targetDir, fileName);
-  await fs.writeFile(fullPath, file.buffer, { mode: 0o640 });
+  await fs.writeFile(fullPath, processed.buffer, { mode: 0o640 });
 
   return {
     url: `/uploads/${safeFolder}/${fileName}`,
     mimeType: detected.mime,
-    sizeBytes: file.buffer.length,
+    sizeBytes: processed.buffer.length,
+    originalSizeBytes,
+    width: processed.width,
+    height: processed.height,
+    resized: processed.resized,
     fileName,
   };
 }

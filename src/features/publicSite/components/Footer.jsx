@@ -1,8 +1,17 @@
 import { Link } from 'react-router-dom';
-import { FOOTER_QUICK_LINKS } from '../../../data/siteData';
 import { Icon } from '../../../shared/components/BrandIcons';
 import Brand from './Brand';
 import SocialLinks from './SocialLinks';
+
+const QUICK_LINKS = [
+  { label: 'Home', to: '/' },
+  { label: 'About Us', to: '/about' },
+  { label: 'Services', to: '/services' },
+  { label: 'Our Team', to: '/team' },
+  { label: 'Gallery', to: '/gallery' },
+  { label: 'Clients', to: '/clients' },
+  { label: 'Contact', to: '/contact' },
+];
 
 export default function Footer({ settings, contact, services }) {
   const year = new Date().getFullYear();
@@ -16,9 +25,9 @@ export default function Footer({ settings, contact, services }) {
         <div>
           <h4>Quick Links</h4>
           <ul>
-            {FOOTER_QUICK_LINKS.map((item) => (
+            {QUICK_LINKS.slice(0, 4).map((item) => (
               <li key={item.label}>
-                <a href={item.href}>{item.label}</a>
+                <Link to={item.to}>{item.label}</Link>
               </li>
             ))}
           </ul>
@@ -29,11 +38,11 @@ export default function Footer({ settings, contact, services }) {
           <ul>
             {footerServices.map((svc) => (
               <li key={svc.id}>
-                <a href="#services">{svc.title}</a>
+                <Link to={`/services#${svc.slug || svc.id}`}>{svc.title}</Link>
               </li>
             ))}
             <li>
-              <a href="#services">And More...</a>
+              <Link to="/services">And More...</Link>
             </li>
           </ul>
         </div>

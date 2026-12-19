@@ -1,8 +1,18 @@
 import { useState } from 'react';
-import { NAV_LINKS } from '../../../data/siteData';
+import { Link } from 'react-router-dom';
 import { Icon } from '../../../shared/components/BrandIcons';
 import { toPhoneHref } from '../../../shared/utils/formatters';
 import Brand from './Brand';
+
+const HEADER_ROUTES = [
+  { id: 'home', label: 'Home', to: '/' },
+  { id: 'about', label: 'About Us', to: '/about' },
+  { id: 'services', label: 'Services', to: '/services', hasDropdown: true },
+  { id: 'team', label: 'Our Team', to: '/team' },
+  { id: 'gallery', label: 'Gallery', to: '/gallery' },
+  { id: 'clients', label: 'Clients', to: '/clients' },
+  { id: 'contact', label: 'Contact', to: '/contact' },
+];
 
 export default function Header({ activeId, settings, contact, services }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -17,6 +27,8 @@ export default function Header({ activeId, settings, contact, services }) {
     if (window.innerWidth <= 900) {
       event.preventDefault();
       setServicesOpen((prev) => !prev);
+    } else {
+      closeMenu();
     }
   }
 
@@ -31,7 +43,7 @@ export default function Header({ activeId, settings, contact, services }) {
           aria-label="Main"
         >
           <ul>
-            {NAV_LINKS.map((link) => {
+            {HEADER_ROUTES.map((link) => {
               const isActive = activeId === link.id;
               if (link.hasDropdown) {
                 return (
@@ -39,23 +51,23 @@ export default function Header({ activeId, settings, contact, services }) {
                     key={link.id}
                     className={`has-drop${servicesOpen ? ' open' : ''}`}
                   >
-                    <a
-                      href={link.href}
+                    <Link
+                      to={link.to}
                       id="svc-link"
                       className={isActive ? 'active' : undefined}
                       onClick={handleServicesClick}
                     >
                       {link.label} <Icon name="down" />
-                    </a>
+                    </Link>
                     <div className="drop">
                       {services.map((service) => (
-                        <a
+                        <Link
                           key={service.id}
-                          href="#services"
+                          to={`/services#${service.slug || service.id}`}
                           onClick={closeMenu}
                         >
                           {service.title}
-                        </a>
+                        </Link>
                       ))}
                     </div>
                   </li>
@@ -63,13 +75,13 @@ export default function Header({ activeId, settings, contact, services }) {
               }
               return (
                 <li key={link.id}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.to}
                     className={isActive ? 'active' : undefined}
                     onClick={closeMenu}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               );
             })}

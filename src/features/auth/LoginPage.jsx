@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BrandLogo, Icon } from '../../shared/components/BrandIcons';
 import Button from '../../shared/components/Button';
 import FormField from '../../shared/components/FormField';
+import { usePageSeo } from '../../shared/hooks/usePageSeo';
 import { clearAuthError, loginUser } from './authSlice';
 
 export default function LoginPage() {
@@ -13,6 +14,12 @@ export default function LoginPage() {
   const { isAuthenticated, loading, error } = useSelector(
     (state) => state.auth
   );
+
+  usePageSeo({
+    title: 'Admin Sign In | Gurukrupa Global Trading',
+    description: 'Authorized CMS portal sign in.',
+    noIndex: true,
+  });
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

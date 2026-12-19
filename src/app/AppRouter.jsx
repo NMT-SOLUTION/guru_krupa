@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import LoginPage from '../features/auth/LoginPage';
 import ProtectedRoute from '../features/auth/ProtectedRoute';
 import AboutPage from '../features/cms/AboutPage';
@@ -11,25 +11,36 @@ import TeamPage from '../features/cms/TeamPage';
 import AdminLayout from '../features/dashboard/AdminLayout';
 import DashboardOverviewPage from '../features/dashboard/DashboardOverviewPage';
 import EnquiriesPage from '../features/enquiries/EnquiriesPage';
+import PublicLayout from '../features/publicSite/components/PublicLayout';
+import PublicAboutPage from '../features/publicSite/pages/PublicAboutPage';
+import PublicClientsPage from '../features/publicSite/pages/PublicClientsPage';
+import PublicContactPage from '../features/publicSite/pages/PublicContactPage';
+import PublicGalleryPage from '../features/publicSite/pages/PublicGalleryPage';
+import PublicServicesPage from '../features/publicSite/pages/PublicServicesPage';
+import PublicTeamPage from '../features/publicSite/pages/PublicTeamPage';
 import PublicHomePage from '../features/publicSite/PublicHomePage';
 import SettingsPage from '../features/security/SettingsPage';
-import ToastContainer from '../shared/components/ToastContainer';
 
 export default function AppRouter() {
   return (
-    <BrowserRouter>
-      <ToastContainer />
-      <Routes>
+    <Routes>
+      {/* 7 Public Website Routes sharing DRY PublicLayout */}
+      <Route element={<PublicLayout />}>
         <Route path="/" element={<PublicHomePage />} />
-        <Route path="/admin/login" element={<LoginPage />} />
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute>
-              <AdminLayout />
-            </ProtectedRoute>
-          }
-        >
+        <Route path="/about" element={<PublicAboutPage />} />
+        <Route path="/services" element={<PublicServicesPage />} />
+        <Route path="/team" element={<PublicTeamPage />} />
+        <Route path="/gallery" element={<PublicGalleryPage />} />
+        <Route path="/clients" element={<PublicClientsPage />} />
+        <Route path="/contact" element={<PublicContactPage />} />
+      </Route>
+
+      {/* Admin Authentication */}
+      <Route path="/admin/login" element={<LoginPage />} />
+
+      {/* Protected Admin Dashboard (10 Modules) */}
+      <Route element={<ProtectedRoute />}>
+        <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<DashboardOverviewPage />} />
           <Route path="branding" element={<BrandingPage />} />
           <Route path="about" element={<AboutPage />} />
@@ -41,8 +52,10 @@ export default function AppRouter() {
           <Route path="contact" element={<ContactPage />} />
           <Route path="settings" element={<SettingsPage />} />
         </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
+      </Route>
+
+      {/* Fallback */}
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }

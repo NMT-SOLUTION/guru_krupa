@@ -12,6 +12,7 @@ export function createHelmetMiddleware() {
         imgSrc: ["'self'", 'data:', 'https:'],
         connectSrc: ["'self'"],
         fontSrc: ["'self'", 'https:', 'data:'],
+        frameSrc: ["'self'", 'https://maps.google.com', 'https://www.google.com'],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
         formAction: ["'self'"],

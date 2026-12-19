@@ -14,6 +14,7 @@ import {
   createCollectionItem,
   deleteCollectionItem,
   fetchCollection,
+  reorderCollection,
   updateCollectionItem,
 } from './cmsSlice';
 
@@ -78,6 +79,20 @@ export default function GalleryPage() {
       : createCollectionItem({ resource: 'gallery', payload: form });
     const res = await dispatch(action);
     if (!res.error) setModalOpen(false);
+  }
+
+  function movePhoto(itemId, delta) {
+    const idx = gallery.findIndex((g) => g.id === itemId);
+    const target = idx + delta;
+    if (idx === -1 || target < 0 || target >= gallery.length) return;
+    const next = [...gallery];
+    [next[idx], next[target]] = [next[target], next[idx]];
+    dispatch(
+      reorderCollection({
+        resource: 'gallery',
+        ids: next.map((g) => g.id),
+      })
+    );
   }
 
   return (
@@ -145,6 +160,28 @@ export default function GalleryPage() {
                 <strong>{item.title}</strong>
                 {canWrite && (
                   <div className="adm-row-actions">
+                    {categoryFilter === 'All' && (
+                      <>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          disabled={idx === 0}
+                          onClick={() => movePhoto(item.id, -1)}
+                          title="Move left"
+                        >
+                          &larr;
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          disabled={idx === gallery.length - 1}
+                          onClick={() => movePhoto(item.id, 1)}
+                          title="Move right"
+                        >
+                          &rarr;
+                        </Button>
+                      </>
+                    )}
                     <Button
                       variant="secondary"
                       size="sm"

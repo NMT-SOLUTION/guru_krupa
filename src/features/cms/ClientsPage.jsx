@@ -17,6 +17,7 @@ import {
   createCollectionItem,
   deleteCollectionItem,
   fetchCollection,
+  reorderCollection,
   updateCollectionItem,
 } from './cmsSlice';
 
@@ -69,6 +70,14 @@ export default function ClientsPage() {
     if (!res.error) setModalOpen(false);
   }
 
+  function moveClient(index, delta) {
+    const target = index + delta;
+    if (target < 0 || target >= clients.length) return;
+    const next = [...clients];
+    [next[index], next[target]] = [next[target], next[index]];
+    dispatch(reorderCollection({ resource: 'clients', ids: next.map((c) => c.id) }));
+  }
+
   const columns = [
     {
       key: 'logo',
@@ -94,9 +103,27 @@ export default function ClientsPage() {
     {
       key: 'actions',
       label: 'Actions',
-      render: (row) =>
+      render: (row, idx) =>
         canWrite ? (
           <div className="adm-row-actions">
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={idx === 0}
+              onClick={() => moveClient(idx, -1)}
+              title="Move up"
+            >
+              &uarr;
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={idx === clients.length - 1}
+              onClick={() => moveClient(idx, 1)}
+              title="Move down"
+            >
+              &darr;
+            </Button>
             <Button variant="secondary" size="sm" onClick={() => openEdit(row)}>
               <Icon name="edit" className="adm-ico" /> Edit
             </Button>

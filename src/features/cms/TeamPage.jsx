@@ -15,6 +15,7 @@ import {
   createCollectionItem,
   deleteCollectionItem,
   fetchCollection,
+  reorderCollection,
   updateCollectionItem,
 } from './cmsSlice';
 
@@ -69,6 +70,14 @@ export default function TeamPage() {
     if (!res.error) setModalOpen(false);
   }
 
+  function moveMember(index, delta) {
+    const target = index + delta;
+    if (target < 0 || target >= team.length) return;
+    const next = [...team];
+    [next[index], next[target]] = [next[target], next[index]];
+    dispatch(reorderCollection({ resource: 'team', ids: next.map((m) => m.id) }));
+  }
+
   const columns = [
     {
       key: 'photo',
@@ -106,9 +115,27 @@ export default function TeamPage() {
     {
       key: 'actions',
       label: 'Actions',
-      render: (row) =>
+      render: (row, idx) =>
         canWrite ? (
           <div className="adm-row-actions">
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={idx === 0}
+              onClick={() => moveMember(idx, -1)}
+              title="Move up"
+            >
+              &uarr;
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={idx === team.length - 1}
+              onClick={() => moveMember(idx, 1)}
+              title="Move down"
+            >
+              &darr;
+            </Button>
             <Button variant="secondary" size="sm" onClick={() => openEdit(row)}>
               <Icon name="edit" className="adm-ico" /> Edit
             </Button>

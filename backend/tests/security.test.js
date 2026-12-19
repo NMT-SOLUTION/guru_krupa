@@ -403,4 +403,60 @@ describe('Gurukrupa Backend — Security & Functional Test Suite', () => {
     assert.ok(logs.res.headers.get('ratelimit-limit'));
     assert.ok(logs.res.headers.get('ratelimit-remaining'));
   });
+
+  it('11. Large photo upload auto-resizes cleanly to <= 1920px and serves HTTP 200', async () => {
+    const { default: sharp } = await import('sharp');
+    const largeJpegBuffer = await sharp({
+      create: {
+        width: 3200,
+        height: 2400,
+        channels: 3,
+        background: { r: 11, g: 42, b: 91 },
+      },
+    })
+      .jpeg({ quality: 95 })
+      .toBuffer();
+
+    const form = new FormData();
+    form.append(
+      'file',
+      new Blob([largeJpegBuffer], { type: 'image/jpeg' }),
+      'large-camera-photo.jpg'
+    );
+    form.append('folder', 'gallery');
+
+    const upload = await api('/api/v1/admin/media/upload', {
+      method: 'POST',
+      token: adminToken,
+      body: form,
+    });
+
+    assert.equal(upload.res.status, 201);
+    assert.equal(upload.json.data.resized, true);
+    assert.equal(upload.json.data.width, 1920);
+    assert.equal(upload.json.data.height, 1440);
+
+    const served = await fetch(`${baseUrl}${upload.json.data.url}`);
+    assert.equal(served.status, 200);
+    assert.match(served.headers.get('content-type') || '', /image\/jpeg/);
+  });
+
+  it('12. Gallery photo reordering persists sort_order in PostgreSQL', async () => {
+    const initial = await api('/api/v1/admin/gallery', { token: adminToken });
+    assert.equal(initial.res.status, 200);
+    assert.ok(initial.json.data.length >= 2);
+
+    const reversedIds = [...initial.json.data].map((g) => g.id).reverse();
+    const reordered = await api('/api/v1/admin/gallery/reorder', {
+      method: 'PUT',
+      token: adminToken,
+      body: { ids: reversedIds },
+    });
+
+    assert.equal(reordered.res.status, 200);
+    assert.deepEqual(
+      reordered.json.data.map((g) => g.id),
+      reversedIds
+    );
+  });
 });

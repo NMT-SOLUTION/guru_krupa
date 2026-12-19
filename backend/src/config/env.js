@@ -81,7 +81,8 @@ export const env = Object.freeze({
   RATE_LIMIT_MAX: Number(process.env.RATE_LIMIT_MAX || 300),
   AUTH_RATE_LIMIT_MAX: Number(process.env.AUTH_RATE_LIMIT_MAX || 15),
   ENQUIRY_RATE_LIMIT_MAX: Number(process.env.ENQUIRY_RATE_LIMIT_MAX || 10),
-  UPLOAD_MAX_MB: Number(process.env.UPLOAD_MAX_MB || 5),
+  UPLOAD_MAX_MB: Number(process.env.UPLOAD_MAX_MB || 15),
+  UPLOAD_MAX_DIMENSION: Number(process.env.UPLOAD_MAX_DIMENSION || 1920),
   ENQUIRY_RETENTION_DAYS: Number(process.env.ENQUIRY_RETENTION_DAYS || 365),
 
   // Storage paths
