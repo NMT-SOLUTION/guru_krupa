@@ -32,7 +32,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api|uploads|assets|favicon.svg|brand-logo.png|robots.txt|sitemap.xml).*)",
+      "source": "/((?!api|uploads|assets|media|favicon.svg|brand-logo.png|robots.txt|sitemap.xml).*)",
       "destination": "/index.html"
     }
   ]

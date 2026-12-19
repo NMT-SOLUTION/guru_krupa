@@ -1,5 +1,13 @@
 import { useOutletContext } from 'react-router-dom';
+import {
+  CONTACT_FAQS,
+  REGIONAL_HUBS,
+  SUPPORT_CHANNELS,
+} from '../../../data/richContent';
 import { Icon } from '../../../shared/components/BrandIcons';
+import FaqAccordion from '../../../shared/components/FaqAccordion';
+import FeatureGrid from '../../../shared/components/FeatureGrid';
+import SectionHeader from '../../../shared/components/SectionHeader';
 import { usePageSeo } from '../../../shared/hooks/usePageSeo';
 import { toEmailHref, toPhoneHref } from '../../../shared/utils/formatters';
 import EnquiryForm from '../components/EnquiryForm';
@@ -22,7 +30,7 @@ export default function PublicContactPage() {
 
   usePageSeo({
     title: `Contact & Support | ${settings.fullName}`,
-    description: `Reach Gurukrupa Global Trading customer care at ${contact.phone} or ${contact.email} in ${contact.location}. Submit an enquiry online.`,
+    description: `Reach Gurukrupa Global Trading customer care at ${contact.phone} or ${contact.email} in ${contact.location}. Submit an enquiry online or visit our Pune hubs.`,
   });
 
   const mapSrc = resolveSafeMapEmbedSrc(contact);
@@ -32,10 +40,23 @@ export default function PublicContactPage() {
       <PageBanner
         eyebrow="Customer Care & Support"
         title="Contact Us"
-        subtitle="Reach our Pune support desk directly by phone, email, or the secure online enquiry form below."
+        subtitle="Connect directly with our Pune headquarters, dispatch control desk, trade advisors, or corporate travel team — zero bots, real human response."
         contact={contact}
       />
 
+      {/* 1. Dedicated Support Channels Grid */}
+      <section className="gk-home-section">
+        <div className="container">
+          <SectionHeader
+            eyebrow="Direct Escalation"
+            title="Four Specialized Desks Ready to Help"
+            subtitle="Choose the channel that matches your requirement — every enquiry is logged and tracked against our 4-hour response SLA."
+          />
+          <FeatureGrid items={SUPPORT_CHANNELS} columns={4} />
+        </div>
+      </section>
+
+      {/* 2. Contact Details, Interactive Map & Online Encrypted Enquiry Form */}
       <section className="subpage-section">
         <div className="container">
           <div className="contact-page-grid">
@@ -47,7 +68,10 @@ export default function PublicContactPage() {
                 <div>
                   <span className="contact-info-label">Customer Care</span>
                   <h3>{contact.phone}</h3>
-                  <p>Direct support for quotes, dispatches &amp; corporate desks.</p>
+                  <p>
+                    Direct phone line for instant transport quotes, urgent
+                    dispatches &amp; corporate travel support.
+                  </p>
                   <a
                     href={toPhoneHref(contact.phone)}
                     className="btn btn-gold btn-sm"
@@ -66,7 +90,10 @@ export default function PublicContactPage() {
                   <h3>
                     <a href={toEmailHref(contact.email)}>{contact.email}</a>
                   </h3>
-                  <p>Send RFQs, shipping manifests, or partnership inquiries.</p>
+                  <p>
+                    Send RFQs, shipping manifests, vendor profiles, or annual
+                    AMC tender scopes.
+                  </p>
                 </div>
               </div>
 
@@ -75,9 +102,14 @@ export default function PublicContactPage() {
                   <Icon name="pin" />
                 </div>
                 <div>
-                  <span className="contact-info-label">Registered Office</span>
+                  <span className="contact-info-label">Registered Office &amp; Hours</span>
                   <h3>{contact.location}</h3>
                   <p>{contact.address || contact.location}</p>
+                  <p className="gk-hours-note">
+                    <strong>Office Hours:</strong> Mon–Sat, 09:00 AM – 07:30 PM IST
+                    <br />
+                    <strong>Fleet Dispatch &amp; Travel Desk:</strong> 24/7 Active
+                  </p>
                 </div>
               </div>
 
@@ -94,10 +126,11 @@ export default function PublicContactPage() {
 
             <div className="contact-form-card">
               <span className="subpage-kicker">Online Enquiry</span>
-              <h2>Send Us a Message</h2>
+              <h2>Send Us a Detailed Requirement</h2>
               <p className="contact-form-lead">
-                Tell us what you need moved, stored, sourced or managed. Your
-                submission is encrypted in transit and at rest.
+                Tell us what you need moved, stored, sourced, traveled, or
+                managed. Your contact data is encrypted in transit and at rest
+                using AES-256-GCM protection.
               </p>
               <EnquiryForm
                 contact={contact}
@@ -106,6 +139,30 @@ export default function PublicContactPage() {
               />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 3. Regional Hubs & Corridors Grid */}
+      <section className="gk-home-section">
+        <div className="container">
+          <SectionHeader
+            eyebrow="Regional Network"
+            title="Our Hubs & Operating Corridors"
+            subtitle="Strategically connected across Pune’s industrial belts, Mumbai seaports, and pan-India highway corridors."
+          />
+          <FeatureGrid items={REGIONAL_HUBS} columns={2} />
+        </div>
+      </section>
+
+      {/* 4. Contact & Support FAQs */}
+      <section className="gk-home-section gk-section-tinted">
+        <div className="container">
+          <SectionHeader
+            eyebrow="Before You Reach Out"
+            title="Contact & Support FAQs"
+            subtitle="Quick answers on response SLAs, warehouse tours, and data privacy."
+          />
+          <FaqAccordion items={CONTACT_FAQS} />
         </div>
       </section>
     </>
