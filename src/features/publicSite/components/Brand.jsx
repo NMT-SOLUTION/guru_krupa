@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { resolveApiMediaUrl } from '../../../app/apiClient';
 import { BrandLogo } from '../../../shared/components/BrandIcons';
 
 export default function Brand({
@@ -13,7 +14,7 @@ export default function Brand({
       {showHeaderImageLogo ? (
         <img
           className="brand-logo-img"
-          src={settings.logoUrl}
+          src={resolveApiMediaUrl(settings.logoUrl)}
           alt={`${settings.fullName} — ${settings.tagline}`}
           fetchPriority="high"
           onError={(event) => {

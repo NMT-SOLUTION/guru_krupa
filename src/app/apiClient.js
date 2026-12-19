@@ -1,4 +1,30 @@
-const API_BASE = '/api/v1';
+const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(
+  /\/+$/,
+  ''
+);
+const API_BASE = RAW_API_BASE;
+
+export const API_ORIGIN = (() => {
+  if (import.meta.env.VITE_API_ORIGIN) {
+    return import.meta.env.VITE_API_ORIGIN.replace(/\/+$/, '');
+  }
+  if (/^https?:\/\//i.test(API_BASE)) {
+    try {
+      return new URL(API_BASE).origin;
+    } catch {
+      return '';
+    }
+  }
+  return '';
+})();
+
+export function resolveApiMediaUrl(url) {
+  if (!url || typeof url !== 'string') return url;
+  if (url.startsWith('/uploads/') && API_ORIGIN) {
+    return `${API_ORIGIN}${url}`;
+  }
+  return url;
+}
 
 let accessToken = null;
 let onUnauthorizedCallback = null;
@@ -17,12 +43,27 @@ export function setUnauthorizedHandler(fn) {
 }
 
 async function parseJsonSafe(res) {
+  const contentType = res.headers.get('content-type') || '';
   const text = await res.text();
   if (!text) return null;
+  if (!contentType.includes('application/json')) {
+    try {
+      return JSON.parse(text);
+    } catch {
+      return {
+        nonJson: true,
+        message:
+          'Backend API service is currently unavailable. Please connect the API server or call our support desk directly.',
+      };
+    }
+  }
   try {
     return JSON.parse(text);
   } catch {
-    return { message: text };
+    return {
+      nonJson: true,
+      message: 'Received an unexpected response from the server.',
+    };
   }
 }
 
@@ -44,6 +85,7 @@ async function attemptTokenRefresh() {
       .then(async (res) => {
         if (!res.ok) return null;
         const json = await parseJsonSafe(res);
+        if (!json || json.nonJson) return null;
         const token = json?.data?.accessToken || null;
         setAccessToken(token);
         return json?.data || null;
@@ -98,7 +140,7 @@ export async function apiRequest(
   }
 
   const payload = await parseJsonSafe(response);
-  if (!response.ok) {
+  if (!response.ok || payload?.nonJson) {
     const error = new Error(extractErrorMessage(payload, `HTTP ${response.status}`));
     error.status = response.status;
     error.code = payload?.error?.code || 'API_ERROR';

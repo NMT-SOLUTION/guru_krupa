@@ -128,7 +128,7 @@ const publicSiteSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchPublicSite.fulfilled, (state, action) => {
-        if (action.payload) {
+        if (action.payload && typeof action.payload === 'object' && action.payload.settings) {
           state.data = {
             ...DEFAULT_PUBLIC_SITE,
             ...action.payload,
