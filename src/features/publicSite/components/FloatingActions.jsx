@@ -5,7 +5,7 @@ export default function FloatingActions({ showToTop, contact }) {
   return (
     <>
       <a
-        href="#home"
+        href="#top"
         className={`to-top${showToTop ? ' show' : ''}`}
         id="toTop"
         aria-label="Back to top"

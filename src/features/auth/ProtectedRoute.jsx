@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { bootstrapSession } from './authSlice';
 
 export default function ProtectedRoute({ children }) {
@@ -31,5 +31,5 @@ export default function ProtectedRoute({ children }) {
     );
   }
 
-  return children;
+  return children || <Outlet />;
 }

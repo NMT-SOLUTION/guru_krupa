@@ -1,3 +1,4 @@
+import { resolveApiMediaUrl } from '../../app/apiClient';
 import galleryFleetImg from '../../assets/gallery-fleet.jpg';
 import galleryPortTerminalImg from '../../assets/gallery-port-terminal.jpg';
 import galleryTeamOpsImg from '../../assets/gallery-team-ops.jpg';
@@ -40,16 +41,16 @@ const GALLERY_PRESETS = {
 };
 
 export function resolveHeroImage(url) {
-  return url && url.trim() ? url : HERO_FALLBACK_IMAGE;
+  return url && url.trim() ? resolveApiMediaUrl(url) : HERO_FALLBACK_IMAGE;
 }
 
 export function resolveAboutImage(url) {
-  return url && url.trim() ? url : ABOUT_FALLBACK_IMAGE;
+  return url && url.trim() ? resolveApiMediaUrl(url) : ABOUT_FALLBACK_IMAGE;
 }
 
 export function resolveServiceImage(service, index = 0) {
   if (service?.imageUrl && service.imageUrl.trim()) {
-    return GALLERY_PRESETS[service.imageUrl] || service.imageUrl;
+    return GALLERY_PRESETS[service.imageUrl] || resolveApiMediaUrl(service.imageUrl);
   }
   const bySlug = SERVICE_IMAGES_BY_SLUG[service?.slug];
   if (bySlug) return bySlug;
@@ -59,7 +60,7 @@ export function resolveServiceImage(service, index = 0) {
 
 export function resolveTeamPhoto(member, index = 0) {
   if (member?.photoUrl && member.photoUrl.trim()) {
-    return member.photoUrl;
+    return resolveApiMediaUrl(member.photoUrl);
   }
   return TEAM_FALLBACKS[index % TEAM_FALLBACKS.length];
 }
@@ -67,7 +68,7 @@ export function resolveTeamPhoto(member, index = 0) {
 export function resolveGalleryImage(item, index = 0) {
   const url = item?.imageUrl || item?.src || '';
   if (GALLERY_PRESETS[url]) return GALLERY_PRESETS[url];
-  if (url && url.trim()) return url;
+  if (url && url.trim()) return resolveApiMediaUrl(url);
   const presets = Object.values(GALLERY_PRESETS);
   return presets[index % presets.length];
 }
