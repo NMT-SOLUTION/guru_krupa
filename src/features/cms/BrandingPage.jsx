@@ -118,8 +118,9 @@ export default function BrandingPage() {
                 onChange={handleChange}
               />
               <ImageUploader
-                label="Custom Logo (Optional — defaults to Gurukrupa Globe SVG)"
+                label="Header Logo (Seeded Official Horizontal Lockup PNG)"
                 value={form.logoUrl}
+                previewSrc="/brand-logo.png"
                 folder="branding"
                 disabled={!canWrite}
                 onChange={(url) => setForm((prev) => ({ ...prev, logoUrl: url }))}

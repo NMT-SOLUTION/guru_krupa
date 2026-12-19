@@ -18,6 +18,7 @@ RUN addgroup -S appgroup && adduser -S appuser -G appgroup \
 
 COPY --from=deps --chown=appuser:appgroup /app/node_modules ./node_modules
 COPY --chown=appuser:appgroup package.json ./
+COPY --chown=appuser:appgroup assets ./assets
 COPY --chown=appuser:appgroup src ./src
 COPY --chown=appuser:appgroup scripts ./scripts
 

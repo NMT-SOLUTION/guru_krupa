@@ -91,6 +91,14 @@ describe('Gurukrupa Backend — Security & Functional Test Suite', () => {
     assert.equal(json.data.clients.length, 7);
     assert.equal(json.data.gallery.length, 6);
     assert.equal(json.data.settings.brandName, 'GURUKRUPA');
+    assert.equal(
+      json.data.settings.logoUrl,
+      '/uploads/branding/gurukrupa-header-logo.png'
+    );
+
+    const logoRes = await fetch(`${baseUrl}${json.data.settings.logoUrl}`);
+    assert.equal(logoRes.status, 200);
+    assert.match(logoRes.headers.get('content-type') || '', /image\/png/);
   });
 
   it('3. Unauthenticated admin access is rejected with 401', async () => {

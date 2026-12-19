@@ -5,22 +5,32 @@ export default function Brand({
   ariaLabel,
   variant = 'default',
 }) {
+  const showHeaderImageLogo = variant !== 'light' && Boolean(settings.logoUrl);
+
   return (
     <a href="#home" className="brand" aria-label={ariaLabel}>
-      {settings.logoUrl ? (
+      {showHeaderImageLogo ? (
         <img
+          className="brand-logo-img"
           src={settings.logoUrl}
-          alt={settings.fullName}
-          style={{ width: 64, height: 50, objectFit: 'contain' }}
+          alt={`${settings.fullName} — ${settings.tagline}`}
+          fetchPriority="high"
+          onError={(event) => {
+            if (!event.currentTarget.src.endsWith('/brand-logo.png')) {
+              event.currentTarget.src = '/brand-logo.png';
+            }
+          }}
         />
       ) : (
-        <BrandLogo variant={variant} />
+        <>
+          <BrandLogo variant={variant} />
+          <div>
+            <div className="name">{settings.brandName}</div>
+            <div className="sub">{settings.brandSub}</div>
+            <div className="tag">{settings.tagline}</div>
+          </div>
+        </>
       )}
-      <div>
-        <div className="name">{settings.brandName}</div>
-        <div className="sub">{settings.brandSub}</div>
-        <div className="tag">{settings.tagline}</div>
-      </div>
     </a>
   );
 }

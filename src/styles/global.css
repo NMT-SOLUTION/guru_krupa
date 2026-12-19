@@ -139,6 +139,14 @@ header.site .container {
   flex: none;
 }
 
+.brand .brand-logo-img {
+  height: 54px;
+  width: auto;
+  max-width: 265px;
+  object-fit: contain;
+  flex: none;
+}
+
 .brand .name {
   font-family: var(--serif);
   font-weight: 900;
@@ -1196,6 +1204,11 @@ textarea {
     height: 46px;
   }
 
+  .brand .brand-logo-img {
+    height: 46px;
+    max-width: 225px;
+  }
+
   footer .wrap {
     gap: 18px;
   }
@@ -1352,6 +1365,11 @@ textarea {
     height: 40px;
   }
 
+  .brand .brand-logo-img {
+    height: 40px;
+    max-width: 195px;
+  }
+
   .brand .name {
     font-size: 18px;
   }
@@ -1496,6 +1514,11 @@ textarea {
   header .brand svg {
     width: 66px;
     height: 50px;
+  }
+
+  header .brand .brand-logo-img {
+    height: 50px;
+    max-width: 245px;
   }
 
   header .cta.btn {

@@ -3,6 +3,7 @@ import { env } from '../config/env.js';
 import { logger } from '../config/logger.js';
 import { ROLES } from '../config/security.js';
 import { encryptSensitive, hashPassword, sha256 } from '../helpers/crypto.js';
+import { seedHeaderLogo } from './headerLogoSeeder.js';
 
 const DEFAULT_SERVICES = [
   {
@@ -212,6 +213,9 @@ export async function seedDatabase() {
       ''
     ) ON CONFLICT (id) DO NOTHING`
   );
+
+  // 2b. Seed official header logo PNG into uploads & site_settings.logo_url
+  await seedHeaderLogo({ force: false });
 
   // 3. About Content
   await query(

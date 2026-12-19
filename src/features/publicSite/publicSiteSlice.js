@@ -16,7 +16,7 @@ const DEFAULT_PUBLIC_SITE = {
     fullName: COMPANY.fullName,
     tagline: COMPANY.tagline,
     motto: COMPANY.motto,
-    logoUrl: '',
+    logoUrl: '/brand-logo.png',
     heroEyebrow: 'Logistics • Trading • Travels',
     heroTitleLine1: 'Connecting Markets.',
     heroTitleLine2: 'Creating Opportunities.',
