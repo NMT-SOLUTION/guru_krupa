@@ -47,7 +47,7 @@ a {
 }
 
 .container {
-  width: min(1220px, 92%);
+  width: min(1320px, 94%);
   margin-inline: auto;
 }
 
@@ -180,6 +180,7 @@ nav.main a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
   transition: color 0.2s;
 }
 
@@ -687,7 +688,7 @@ section {
   cursor: zoom-in;
   border-radius: 10px;
   overflow: hidden;
-  height: 134px;
+  aspect-ratio: 16 / 9;
   background: #e5ebf5;
   box-shadow: 0 4px 14px rgba(10, 31, 77, 0.08);
 }
@@ -789,18 +790,20 @@ section {
   background:
     linear-gradient(
       90deg,
-      rgba(7, 25, 63, 0.45) 0%,
-      rgba(9, 30, 74, 0.85) 38%,
-      rgba(10, 33, 82, 0.96) 72%,
-      #091f4d 100%
+      rgba(7, 25, 63, 0) 0%,
+      rgba(9, 30, 74, 0.1) 22%,
+      rgba(10, 33, 82, 0.55) 46%,
+      rgba(10, 33, 82, 0.85) 75%,
+      #0a2152 100%
     ),
-    url("../assets/bg-dark.jpg") left center / 128% auto no-repeat,
+    url("../assets/bg-dark.jpg") left 42% / auto 260% no-repeat,
     var(--navy);
   color: #ffffff;
   padding: 36px 0;
 }
 
 .touch .wrap {
+  padding-left: clamp(0px, 9vw, 120px);
   display: grid;
   grid-template-columns: 1.55fr repeat(3, 1fr);
   align-items: center;
@@ -816,6 +819,10 @@ section {
   color: #d6dff2;
   margin: 5px 0 16px;
   font-size: 14.5px;
+}
+
+.touch .item b {
+  white-space: nowrap;
 }
 
 .touch .item {
@@ -866,11 +873,27 @@ footer .brand .sub {
   color: #ffffff;
 }
 
+footer .wrap > div:not(.motto-wrap) {
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  padding-left: 24px;
+  min-height: 100%;
+}
+
+footer .brand svg {
+  width: 84px;
+  height: 64px;
+}
+
+footer .brand .name {
+  font-size: 26px;
+}
+
 footer .brand .tag {
   color: #c5d2eb;
 }
 
 footer h4 {
+  white-space: nowrap;
   color: #ffffff;
   font-size: 14.5px;
   font-weight: 700;
@@ -881,6 +904,7 @@ footer ul {
   list-style: none;
   display: grid;
   gap: 7px;
+  white-space: nowrap;
   font-size: 13.5px;
   color: #d3dcf0;
 }
@@ -1137,7 +1161,42 @@ textarea {
 }
 
 /* ==================== RESPONSIVE ==================== */
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
+  nav.main ul {
+    gap: 16px;
+  }
+
+  nav.main a {
+    font-size: 13px;
+  }
+
+  .brand .name {
+    font-size: 20px;
+  }
+
+  .brand svg {
+    width: 60px;
+    height: 46px;
+  }
+
+  footer .wrap {
+    gap: 18px;
+  }
+
+  .svc h3 {
+    font-size: 12px;
+  }
+
+  .motto {
+    font-size: 19px;
+  }
+
+  .touch .item {
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 960px) {
   .services {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -1248,6 +1307,10 @@ textarea {
     grid-column: 1 / -1;
   }
 
+  .touch .wrap {
+    padding-left: 0;
+  }
+
   .touch .item {
     border-left: 0;
     padding: 0;
@@ -1323,7 +1386,7 @@ textarea {
   }
 
   .gallery button {
-    height: 115px;
+    height: auto;
   }
 
   .team {
@@ -1353,6 +1416,11 @@ textarea {
 
   footer .wrap > .brand {
     grid-column: 1 / -1;
+  }
+
+  footer .wrap > div:not(.motto-wrap) {
+    border-left: 0;
+    padding-left: 0;
   }
 
   .motto {
