@@ -1,12 +1,13 @@
 {
-  "routes": {
-    "/about": { "status": 200, "to": "/index.html" },
-    "/services": { "status": 200, "to": "/index.html" },
-    "/team": { "status": 200, "to": "/index.html" },
-    "/gallery": { "status": 200, "to": "/index.html" },
-    "/clients": { "status": 200, "to": "/index.html" },
-    "/contact": { "status": 200, "to": "/index.html" },
-    "/admin": { "status": 200, "to": "/index.html" },
-    "/admin/*": { "status": 200, "to": "/index.html" }
+  "name": "guru-krupa",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "spa_fallback": "/index.html",
+  "env": {
+    "production": {},
+    "preview": {}
   }
 }
