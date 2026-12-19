@@ -1481,9 +1481,21 @@ textarea {
   }
 
   /* Hero: ~288px including the wave */
+  /* Show the whole scene (plane, map, ship, truck, road) on the right,
+     like the mockup, instead of a cropped middle strip. */
   .hero {
-    min-height: 288px;
+    min-height: clamp(288px, 28vw, 420px);
     padding: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(2, 16, 50, 0.96) 0%,
+        rgba(4, 22, 62, 0.82) 30%,
+        rgba(4, 22, 62, 0.2) 50%,
+        rgba(4, 22, 62, 0) 62%
+      ),
+      url("../assets/hero-banner.jpg") right bottom / auto 115% no-repeat,
+      linear-gradient(180deg, #000c2c 0%, #022150 55%, #000c2c 100%);
   }
 
   .hero .container {
