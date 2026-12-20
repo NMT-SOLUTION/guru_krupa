@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Icon } from './BrandIcons';
 
 export default function FaqAccordion({ items = [] }) {
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState(-1);
 
   return (
     <div className="gk-faq-grid">
