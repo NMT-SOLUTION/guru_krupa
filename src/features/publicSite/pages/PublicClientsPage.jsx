@@ -140,10 +140,10 @@ export default function PublicClientsPage() {
             {TESTIMONIALS.map((t) => (
               <Reveal as="blockquote" key={t.author} className="gk-testimonial-card">
                 <p>&ldquo;{t.quote}&rdquo;</p>
-                <footer>
+                <div className="gk-testimonial-author">
                   <strong>{t.author}</strong>
                   <span>{t.role}</span>
-                </footer>
+                </div>
               </Reveal>
             ))}
           </div>

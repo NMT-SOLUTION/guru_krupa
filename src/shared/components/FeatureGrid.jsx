@@ -10,14 +10,16 @@ export default function FeatureGrid({
     <div className={`gk-feature-grid gk-feature-grid--cols-${columns}`}>
       {items.map((item) => (
         <Reveal as="article" key={item.title} className="gk-feature-card">
-          <div className="gk-feature-top">
-            {item.icon && (
-              <div className="gk-feature-ico">
-                <Icon name={item.icon} />
-              </div>
-            )}
-            {item.badge && <span className="gk-badge-pill">{item.badge}</span>}
-          </div>
+          {(item.icon || item.badge) && (
+            <div className="gk-feature-top">
+              {item.icon && (
+                <div className="gk-feature-ico">
+                  <Icon name={item.icon} />
+                </div>
+              )}
+              {item.badge && <span className="gk-badge-pill">{item.badge}</span>}
+            </div>
+          )}
           {item.eyebrow && (
             <span className="gk-feature-eyebrow">{item.eyebrow}</span>
           )}
