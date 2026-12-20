@@ -5,13 +5,16 @@ export default function SectionHeader({
   eyebrow,
   title,
   subtitle,
-  align = 'center',
+  align,
   actionLabel,
   actionTo,
   onActionClick,
 }) {
+  const hasAction = Boolean(actionLabel && (actionTo || onActionClick));
+  const resolvedAlign = align || (hasAction ? 'split' : 'center');
+
   return (
-    <div className={`gk-sec-head gk-sec-head--${align}`}>
+    <div className={`gk-sec-head gk-sec-head--${resolvedAlign}`}>
       <div className="gk-sec-head__copy">
         {eyebrow && <span className="gk-sec-eyebrow">{eyebrow}</span>}
         <h2>{title}</h2>
