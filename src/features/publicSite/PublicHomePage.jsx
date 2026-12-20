@@ -4,6 +4,7 @@ import {
   HOME_STATS,
   INDUSTRIES_SERVED,
   PROCESS_STEPS,
+  TESTIMONIALS,
   WHY_CHOOSE_ITEMS,
 } from '../../data/richContent';
 import { Icon } from '../../shared/components/BrandIcons';
@@ -33,46 +34,50 @@ export default function PublicHomePage() {
 
   return (
     <>
-      {/* 1. Art-Directed Responsive Hero */}
+      {/* Original Approved PR #7 Core Showcase (with Screen-Size-Adaptive Images) */}
       <Hero settings={data.settings} onOpenContact={openContact} />
-
-      {/* 2. Enterprise Impact Metrics Grid */}
-      <section className="gk-stats-band">
-        <div className="container">
-          <StatsGrid items={HOME_STATS} tone="light" />
-        </div>
-      </section>
-
-      {/* 3. Seven Integrated Services Grid */}
       <ServicesSection
         services={data.services}
         onSelectService={openContact}
       />
+      <AboutSection about={data.about} />
+      <TeamSection team={data.team} />
+      <ClientsSection clients={data.clients} />
+      <GallerySection gallery={data.gallery} />
 
-      {/* 4. About Company Split Grid */}
-      <AboutSection about={data.about} onOpenContact={openContact} />
+      {/* Added Scrollable Responsive Grid Sections (Styled in Matching Navy & Gold System) */}
+      <section className="gk-home-section gk-section-tinted">
+        <div className="container">
+          <SectionHeader
+            eyebrow="Our Scale & Reliability"
+            title="Delivering Measurable Impact Across India"
+            subtitle="Fifteen years of multi-sector execution uniting dedicated fleets, high-bay warehouses, global trade gateways, and facility engineering."
+            actionLabel="About Our Company"
+            actionTo="/about"
+          />
+          <StatsGrid items={HOME_STATS} tone="light" />
+        </div>
+      </section>
 
-      {/* 5. Why Choose Gurukrupa — 6-Card Feature Grid */}
       <section className="gk-home-section">
         <div className="container">
           <SectionHeader
             eyebrow="The Gurukrupa Advantage"
             title="Why Enterprises Choose Us"
             subtitle="Engineered for operational reliability, transparent commercial governance, and responsive human support."
-            actionLabel="Learn About Our Standards"
-            actionTo="/about"
+            actionLabel="Explore All Services"
+            actionTo="/services"
           />
           <FeatureGrid items={WHY_CHOOSE_ITEMS} columns={3} />
         </div>
       </section>
 
-      {/* 6. Industries We Serve — 6-Card Responsive Visual Grid */}
       <section className="gk-home-section gk-section-navy">
         <div className="container">
           <SectionHeader
             eyebrow="Sector Expertise"
             title="Industries We Power"
-            subtitle="Specialized logistics, storage, trade, and facility capabilities calibrated for India’s fastest-moving sectors."
+            subtitle="Specialized logistics, warehousing, trade, and facility capabilities calibrated for India’s fastest-moving sectors."
             actionLabel="View Case Studies"
             actionTo="/clients"
           />
@@ -94,14 +99,13 @@ export default function PublicHomePage() {
         </div>
       </section>
 
-      {/* 7. How We Work — 4-Step Execution Grid */}
       <section className="gk-home-section">
         <div className="container">
           <SectionHeader
             eyebrow="Structured Execution"
             title="How We Deliver Every Order"
             subtitle="A transparent four-step workflow designed to eliminate delays, hidden costs, and communication gaps."
-            actionLabel="Start an Enquiry"
+            actionLabel="Request a Quote"
             onActionClick={() => openContact()}
           />
 
@@ -117,23 +121,36 @@ export default function PublicHomePage() {
         </div>
       </section>
 
-      {/* 8. Leadership Team Grid */}
-      <TeamSection team={data.team} />
+      <section className="gk-home-section gk-section-tinted">
+        <div className="container">
+          <SectionHeader
+            eyebrow="Client Feedback"
+            title="Trusted by Operations Leaders"
+            subtitle="Direct perspectives from supply chain, distribution, and plant administration heads across India."
+            actionLabel="All Clients & Case Studies"
+            actionTo="/clients"
+          />
+          <div className="gk-testimonials-grid">
+            {TESTIMONIALS.map((t) => (
+              <Reveal as="blockquote" key={t.author} className="gk-testimonial-card">
+                <p>&ldquo;{t.quote}&rdquo;</p>
+                <footer>
+                  <strong>{t.author}</strong>
+                  <span>{t.role}</span>
+                </footer>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      {/* 9. Valued Clients & Enterprise Testimonials */}
-      <ClientsSection clients={data.clients} />
-
-      {/* 10. Operations Showcase Gallery */}
-      <GallerySection gallery={data.gallery} />
-
-      {/* 11. Frequently Asked Questions */}
       <section className="gk-home-section">
         <div className="container">
           <SectionHeader
             eyebrow="Quick Answers"
             title="Frequently Asked Questions"
-            subtitle="Everything procurement teams, supply chain managers, and corporate travelers ask before onboarding."
-            actionLabel="Contact Our Desk"
+            subtitle="Key details on geographies, bundled annual contracts, customs documentation, and SLA turnaround."
+            actionLabel="Visit Contact Desk"
             actionTo="/contact"
           />
           <FaqAccordion items={HOME_FAQS} />
@@ -156,14 +173,14 @@ export default function PublicHomePage() {
                 Request Free Quote <Icon name="arrow" />
               </button>
               <Link to="/contact" className="btn btn-ghost">
-                Visit Contact Page
+                Contact Page
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 12. Get in Touch Strip */}
+      {/* Original PR #7 Get in Touch Strip */}
       <TouchStrip contact={data.contact} onOpenContact={openContact} />
     </>
   );
